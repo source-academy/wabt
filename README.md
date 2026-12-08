@@ -54,3 +54,9 @@ To run the preprocessor, do `yarn run preprocess` or `yarn run cpp`.
 
 #### Macro Directives
 Since macro directives such as `#include "something"` are not valid TypeScript/JavaScript, they prefixed with a triple-forward slash `///#include "something"`. Triple slashes will be stripped from the source files before preprocessing, so take note not to use them as comments.
+
+## Maintenance
+
+Still used: `py-slang` (`src/engines/wasm/compiler.ts`), `c-slang` (`ctowasm`) and the `modules` WebAssembly bundle depend on it.
+
+Maintained by the organisation owners of Source Academy. Who works on Source Academy: <https://sourceacademy.org/contributors>. To report a problem, open an issue in this repository.
