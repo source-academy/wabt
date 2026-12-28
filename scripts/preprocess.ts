@@ -14,7 +14,7 @@ import {
   writeFile,
 } from 'fs-extra';
 import { INCLUDE_PATH, SOURCE_FILE_PATH } from './directories';
-const exec = promisify(require('child_process').exec);
+const execFile = promisify(require('child_process').execFile);
 
 const getAllFilesFromDir = (directory: string): string[] => {
   if (statSync(directory)
@@ -46,7 +46,7 @@ const preprocess = async (
   const newFileString = originalFileString.replace(/^\s*\/\/\s?\/\s*/gm, '');
 
   await outputFile(tempFilePath, newFileString);
-  await exec(`cpp -I ${INCLUDE_PATH} -P -H ${tempFilePath} ${outputFilePath}`);
+  await execFile('cpp', ['-I', INCLUDE_PATH, '-P', '-H', tempFilePath, outputFilePath]);
   return remove(tempFilePath);
 };
 
@@ -81,7 +81,7 @@ async function removeSelfImport(
   }
 
   // for regex
-  potentialImportNames = potentialImportNames.map((name) => name.replace(/\./g, '\\.'));
+  potentialImportNames = potentialImportNames.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 
   const regexString
     = '^'
