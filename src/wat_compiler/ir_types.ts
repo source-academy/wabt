@@ -29,7 +29,7 @@ export abstract class IntermediateRepresentation {
   abstract toString(): string;
 }
 
-type GlobalType = SignatureType; // TODO add more
+type GlobalType = SignatureType; // TODO(#29): add more
 type ExportableExpression = HasIdentifier;
 
 /**
@@ -115,7 +115,7 @@ export class ModuleExpression extends IntermediateRepresentation {
    * Global variables that can be exported
    */
   exportableFuncs: ExportableExpression[] = [];
-  exportableGlobals: ExportableExpression[] = []; // TODO what are exportable globals?
+  exportableGlobals: ExportableExpression[] = []; // TODO(#29): what are exportable globals?
   exportableMems: ExportableExpression[] = [];
   exportableTables: TableExpression[] = [];
 
@@ -127,7 +127,7 @@ export class ModuleExpression extends IntermediateRepresentation {
   /**
    * Declarations for export section
    */
-  exportExpressions: ExportExpression[] = []; // TODO add support for multiple export expressions (evaluate whether this is really necesary)
+  exportExpressions: ExportExpression[] = []; // TODO(#29): add support for multiple export expressions (evaluate whether this is really necesary)
 
   addIntermediateRepresentation(ir: IntermediateRepresentation) {
     if (ir instanceof FunctionExpression) {
@@ -245,7 +245,7 @@ export class ModuleExpression extends IntermediateRepresentation {
   /**
    * Query and resolve the index of a given global type.
    * Global type must exist within the module.
-   * TODO: This takes O(n) per query, ideally should reduce to O(1)
+   * TODO(#31): This takes O(n) per query, ideally should reduce to O(1)
    * @param type type to query
    * @returns index of type in module
    */
@@ -277,7 +277,7 @@ export class ModuleExpression extends IntermediateRepresentation {
    * Query and resolve the index of a given global expression.
    * Global expression must exist within the module.
    * Comparison is made by name.
-   * TODO: This takes O(n) per query, ideally should reduce to O(1)
+   * TODO(#31): This takes O(n) per query, ideally should reduce to O(1)
    * @param type type to query
    * @returns index of type in module
    */
@@ -304,7 +304,7 @@ export class ModuleExpression extends IntermediateRepresentation {
       }
     }
 
-    assert(false, 'Global not found!'); // TODO better error message
+    assert(false, 'Global not found!'); // TODO(#28): better error message
     return -1; // This will never run, assert throws error
   }
 
@@ -356,7 +356,7 @@ export class ExportExpression extends IntermediateRepresentation {
     exportType: ExportType,
     exportReference: number
   );
-  // TODO need to refine this construtor.
+  // TODO(#31): need to refine this construtor.
   constructor(exportName: Token, exportType: Token, exportReference: Token);
   constructor(
     exportName: string | Token,
@@ -386,7 +386,7 @@ export class ExportExpression extends IntermediateRepresentation {
 
   private getExportName(exportName: Token) {
     if (exportName.type !== TokenType.Text) {
-      throw new Error(`unexpected export name: ${exportName}`); // TODO better errors
+      throw new Error(`unexpected export name: ${exportName}`); // TODO(#28): better errors
     }
     return exportName.extractName();
   }
@@ -398,7 +398,7 @@ export class ExportExpression extends IntermediateRepresentation {
       case TokenType.Memory:
         return ExportType.Mem;
       default:
-        throw new Error(`unexpected export type: ${exportType.lexeme}`); // TODO better errors
+        throw new Error(`unexpected export type: ${exportType.lexeme}`); // TODO(#28): better errors
     }
   }
 
@@ -755,7 +755,7 @@ export class ElementItemExpression extends IntermediateRepresentation {
   }
 }
 
-export class TableExpression extends IntermediateRepresentation { // FIXME: extends ExportableExpression
+export class TableExpression extends IntermediateRepresentation { // FIXME(#30): extends ExportableExpression
   private _parent: IntermediateRepresentation | null = null;
   headerToken: IRToken;
   minFlag: number;
@@ -1157,7 +1157,7 @@ export abstract class BlockExpression
       'end',
       this._headerToken.line,
       this._headerToken.col,
-      this._headerToken.indexInSource, // TODO col and indexinsource should not be headertoken.
+      this._headerToken.indexInSource, // TODO(#30): col and indexinsource should not be headertoken.
       OpcodeType.End,
       null,
     );

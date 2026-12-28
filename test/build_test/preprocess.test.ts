@@ -39,12 +39,12 @@ describe('preprocess macros', () => {
 
   const FILES = [INPUT_FILE_PATH, OUTPUT_FILE_PATH, INCLUDE_FILE_PATH];
 
-  // TODO: async-ify this, async has some issues it seems
+  // TODO(#31): async-ify this, async has some issues it seems
   beforeEach(() => {
     FILES.forEach((file) => outputFileSync(file, ''));
   });
 
-  // // TODO: async-ify this, async has some issues it seems
+  // // TODO(#31): async-ify this, async has some issues it seems
   afterEach(() => {
     FILES.forEach((file) => removeSync(file));
   });

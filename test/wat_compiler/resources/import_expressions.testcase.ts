@@ -62,7 +62,7 @@ const global_import = `
 )
 `;
 
-// TODO: import index resolution for table, memory, global
+// TODO(#29): import index resolution for table, memory, global
 
 export const positiveTestCases = [
   func_import,

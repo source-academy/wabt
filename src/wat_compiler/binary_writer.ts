@@ -288,7 +288,7 @@ export class BinaryWriter {
   private encodeActiveElementExpression(elementExp: ElementExpression): number[] {
     const elementFlag = elementExp.getFlag();
     const elementItems = elementExp.items;
-    const elementTableOffset = elementExp.linkedTableOffset!; // FIXME null cast is not good practice
+    const elementTableOffset = elementExp.linkedTableOffset!; // FIXME(#30): null cast is not good practice
     const elementItemEncoding = elementItems.flatMap((item) => this.encodeElementItemExpression(item));
 
     const linkedTable = elementExp.linkedTableIfActive;
@@ -308,7 +308,7 @@ export class BinaryWriter {
       return ([
         elementFlag,
         // @ts-ignore
-        ...this.encodeFunctionBodyExpression(elementTableOffset, null), //  FIXME: This is a hack, null is not a valid value for this'
+        ...this.encodeFunctionBodyExpression(elementTableOffset, null), //  FIXME(#30): This is a hack, null is not a valid value for this'
         0x0b, // end
         // elementTypeEncoding, // no encoding
         elementItems.length,
@@ -319,7 +319,7 @@ export class BinaryWriter {
       elementFlag,
       linkedTableIndex ?? 0,
       // @ts-ignore
-      ...this.encodeFunctionBodyExpression(elementTableOffset, null), //  FIXME: This is a hack, null is not a valid value for this'
+      ...this.encodeFunctionBodyExpression(elementTableOffset, null), //  FIXME(#30): This is a hack, null is not a valid value for this'
       0x0b, // end
       elementTypeEncoding, // no encoding
       elementItems.length,
@@ -856,7 +856,7 @@ export class BinaryWriter {
     }
     return new Uint8Array([
       ...this.encodeNonLiteralToken(ir.headerToken),
-      1, // FIXME assume 1 result type for select expression.
+      1, // FIXME(#29): assume 1 result type for select expression.
       ValueType.getValue(valueType),
     ]);
   }
@@ -864,7 +864,7 @@ export class BinaryWriter {
 
   /**
    * Encode an export expression.
-   * TODO this does not work for multiple exports.
+   * TODO(#29): this does not work for multiple exports.
    * @param exportExpressions export expression to encode
    */
   private encodeExportExpressions(
@@ -968,7 +968,7 @@ export class BinaryWriter {
    * @param prevToken previous token
    * @param token token
    */
-  // FIXME: long function
+  // FIXME(#31): long function
   // eslint-disable-next-line complexity
   private encodeLiteralToken(token: IRToken, prevToken: IRToken | null): Uint8Array {
     if (prevToken === null) {
@@ -1016,18 +1016,18 @@ export class BinaryWriter {
       || prevToken.prevToken?.type === TokenType.TableCopy
       || prevToken.prevToken?.type === TokenType.TableInit
     ) {
-      assert(token.type === TokenType.Nat); // TODO proper error
+      assert(token.type === TokenType.Nat); // TODO(#28): proper error
       return new Uint8Array([Number.parseInt(token.lexeme)]);
     }
 
     // Br tokens
     if (prevToken.type === TokenType.Br) {
-      assert(token.type === TokenType.Nat); // TODO proper error
+      assert(token.type === TokenType.Nat); // TODO(#28): proper error
       return new Uint8Array([Number.parseInt(token.lexeme)]);
     }
 
     console.log(prevToken);
-    // TODO custom error
+    // TODO(#28): custom error
     throw new Error(
       `Unsuppored literal token type: [${prevToken.lexeme}, ${token.lexeme}]`,
     );

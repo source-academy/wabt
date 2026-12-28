@@ -258,7 +258,7 @@ export class IRWriter {
         return ImportExpression.functionImport(importModuleName, importNameName, this.parseFunctionExpressionSignature(importdesc)[0]);
       case TokenType.Table:
         // console.log(this.parseTableExpression(importdesc));
-        throw new Error('Table expressions are not supported yet.'); // FIXME
+        throw new Error('Table expressions are not supported yet.'); // FIXME(#28): complete
         break;
       case TokenType.Memory:
         return ImportExpression.memoryImport(importModuleName, importNameName, this.parseMemoryExpression(importdesc));
@@ -372,9 +372,9 @@ export class IRWriter {
     // if (currentToken instanceof Array && !(currentToken[0] instanceof Token) && currentToken[0].type !== TokenType.Offset) {
     //   throw new Error(`Expected offset expression in active element expression: ${Tree.treeMap(parseTree, (t) => t.lexeme)}`);
     // }
-    // FIXME
+    // FIXME(#30): the offset expression check above is disabled
     // @ts-ignore
-    offsetExpression = this.parseElementOffsetExpression(currentToken); // TODO: compile-time verification of offset expression
+    offsetExpression = this.parseElementOffsetExpression(currentToken); // TODO(#30): compile-time verification of offset expression
     currentToken = parseTree[++cursor];
 
     if (currentToken instanceof Token) {
@@ -399,13 +399,13 @@ export class IRWriter {
   private parseDeclarativeElementExpression(parseTree: ParseTree): ElementExpression {
     let cursor = 0;
 
-    const headerToken = parseTree[cursor++] as Token; //FIXME : static checks for this
+    const headerToken = parseTree[cursor++] as Token; //FIXME(#30): static checks for this
     let name: string | null = null;
     if (parseTree[cursor] instanceof Token && (parseTree[cursor] as Token).type === TokenType.Var) {
-      name = (parseTree[cursor++] as Token).lexeme; //FIXME : static checks for this
+      name = (parseTree[cursor++] as Token).lexeme; //FIXME(#30): static checks for this
     }
-    const declarationToken = parseTree[cursor++] as Token; //FIXME : static checks for this
-    const elementType = (parseTree[cursor++] as Token)?.valueType ?? null; //FIXME : static checks for this
+    const declarationToken = parseTree[cursor++] as Token; //FIXME(#30): static checks for this
+    const elementType = (parseTree[cursor++] as Token)?.valueType ?? null; //FIXME(#30): static checks for this
     const items = parseTree.slice(cursor)
       // @ts-ignore
       .map((x) => this.parseElementItemExpression(x));
@@ -444,7 +444,7 @@ export class IRWriter {
     throw new Error(`Unrecognised element item expression: ${Tree.treeMap(itemExpression, (t) => t.lexeme)}`);
   }
 
-  // FIXME: Long Function
+  // FIXME(#31): Long Function
   // eslint-disable-next-line complexity
   private parseTableExpression(parseTree: ParseTree): (TableExpression | ImportExpression | ElementExpression)[] {
     assert(isTableExpression(parseTree));
@@ -560,7 +560,7 @@ export class IRWriter {
     const headerToken = currentToken;
     currentToken = flatTree[++cursor];
 
-    // FIXME: not the best way to do this, but it's okay I guess
+    // FIXME(#31): not the best way to do this, but it's okay I guess
     const itemType = TokenType.RefFunc;
     const elementType = ValueType.FuncRef;
     const name = null;
@@ -753,7 +753,7 @@ export class IRWriter {
         undefined,
         2,
       )}`,
-    ); // TODO legit error message when coming from function declarations.
+    ); // TODO(#28): legit error message when coming from function declarations.
   }
 
   private parseFunctionBodySExpression(
@@ -778,13 +778,13 @@ export class IRWriter {
             || irNode instanceof UnfoldedTokenExpression
           )
         ) {
-          throw new Error(); //TODO proper error
+          throw new Error(); //TODO(#28): proper error
         }
         body.push(irNode);
       }
     }
 
-    assert(Opcode.getParamLength(head.opcodeType!) === body.length); // TODO handle this separately in validation.
+    assert(Opcode.getParamLength(head.opcodeType!) === body.length); // TODO(#28): handle this separately in validation.
     return new OperationTree(head, body);
   }
 
@@ -830,7 +830,7 @@ export class IRWriter {
       // if (!(temp instanceof Token || temp instanceof OperationTree)) {
       //   console.log(`parseTree: ${JSON.stringify(parseTree, undefined, 2)}`);
       //   throw new Error(`${temp.constructor.name}, ${temp}`);
-      //   // throw new Error(`${temp} - ${JSON.stringify(temp, undefined, 2)}`); // TODO proper error
+      //   // throw new Error(`${temp} - ${JSON.stringify(temp, undefined, 2)}`); // TODO(#28): proper error
       // }
       nodes.push(temp);
     }
@@ -864,7 +864,7 @@ export class IRWriter {
           undefined,
           2,
         )}, ${JSON.stringify(nextToken, undefined, 2)}]`,
-      ); //TODO Proper error
+      ); //TODO(#28): Proper error
     }
     return new SelectExpression([headerToken, nextToken[0], nextToken[1]]);
   }
@@ -908,7 +908,7 @@ export class IRWriter {
         break;
       }
 
-      // TODO assert names is all null.
+      // TODO(#30): assert names is all null.
       const { types, names }
         = this.parseFunctionSignatureParamExpression(parseTreeNode);
       paramTypes.push(...types);
@@ -1003,7 +1003,7 @@ export class IRWriter {
         break;
       }
 
-      // TODO assert names is all null.
+      // TODO(#30): assert names is all null.
       const { types, names }
         = this.parseFunctionSignatureParamExpression(parseTreeNode);
       paramTypes.push(...types);
@@ -1130,7 +1130,7 @@ export class IRWriter {
     for (let i = 1; i < parseTree.length; i++) {
       const parseTreeNode = parseTree[i];
       if (!(parseTreeNode instanceof Token)) {
-        throw new Error(); // TODO better error
+        throw new Error(); // TODO(#28): better error
       }
       if (parseTreeNode.type === TokenType.ValueType) {
         types.push(parseTreeNode.valueType!);
@@ -1142,9 +1142,9 @@ export class IRWriter {
           nextToken instanceof Token && nextToken.type === TokenType.ValueType,
           `Expected Token Type to be a value type: ${nextToken}`,
         );
-        types.push((nextToken as Token).valueType!); // TODO better errors
+        types.push((nextToken as Token).valueType!); // TODO(#28): better errors
       } else {
-        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO Proper error message and type
+        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO(#28): Proper error message and type
       }
     }
 
@@ -1166,7 +1166,7 @@ export class IRWriter {
       if (parseTreeNode.type === TokenType.ValueType) {
         types.push(parseTreeNode.valueType!);
       } else {
-        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO Proper error message and type
+        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO(#28): Proper error message and type
       }
     }
     return types;
@@ -1181,7 +1181,7 @@ export class IRWriter {
     for (let i = 1; i < parseTree.length; i++) {
       const parseTreeNode = parseTree[i];
       if (!(parseTreeNode instanceof Token)) {
-        throw new Error(); // TODO better error
+        throw new Error(); // TODO(#28): better error
       }
       if (parseTreeNode.type === TokenType.ValueType) {
         types.push(parseTreeNode.valueType!);
@@ -1193,9 +1193,9 @@ export class IRWriter {
           nextToken instanceof Token && nextToken.type === TokenType.ValueType,
           `Expected Token Type to be a value type: ${nextToken}`,
         );
-        types.push((nextToken as Token).valueType!); // TODO better errors
+        types.push((nextToken as Token).valueType!); // TODO(#28): better errors
       } else {
-        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO Proper error message and type
+        throw new Error(`Unexpected token, bla bla ${parseTreeNode}`); // TODO(#28): Proper error message and type
       }
     }
 
