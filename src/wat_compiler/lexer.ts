@@ -328,7 +328,7 @@ class Lexer {
   }
 
   private readSign(): void {
-    // TODO: this really doesn't return anything?
+    // TODO(#30): this really doesn't return anything?
     if (this.peekChar() === '+' || this.peekChar() === '-') {
       this.readChar();
     }
@@ -366,7 +366,7 @@ class Lexer {
     );
   }
 
-  // TODO: need to do something with literal_type
+  // TODO(#30): need to do something with literal_type
   private literalToken(
     token_type: TokenType,
     literal_type: LiteralType,

@@ -29,7 +29,7 @@
 //   tree: Tree<string> | ParseTree,
 // ) => {
 //   if (!(tree instanceof ParseTree)) {
-//     tree = Tree.treeMap(tree, getSingleToken); // TODO implement decompiler then compile to get token metadata
+//     tree = Tree.treeMap(tree, getSingleToken); // TODO(#31): implement decompiler then compile to get token metadata
 //   }
 //   return _compileParseTree(tree);
 // };
