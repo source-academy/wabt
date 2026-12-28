@@ -257,12 +257,10 @@ export class IRWriter {
       case TokenType.Func:
         return ImportExpression.functionImport(importModuleName, importNameName, this.parseFunctionExpressionSignature(importdesc)[0]);
       case TokenType.Table:
-        // console.log(this.parseTableExpression(importdesc));
         throw new Error('Table expressions are not supported yet.'); // FIXME(#28): complete
         break;
       case TokenType.Memory:
         return ImportExpression.memoryImport(importModuleName, importNameName, this.parseMemoryExpression(importdesc));
-        // console.log(this.parseMemoryExpression(importdesc));
       case TokenType.Global:
         return ImportExpression.globalImport(importModuleName, importNameName, this.parseImportGlobalExpression(importdesc));
         break;
@@ -625,7 +623,6 @@ export class IRWriter {
       isStart = true;
     }
 
-
     this.module.addGlobalType(functionSignature.signatureType);
     const ir = this.parseFunctionBodyExpression(remainingTree, isStart);
     return new FunctionExpression(functionSignature, ir);
@@ -680,8 +677,6 @@ export class IRWriter {
     // Parse function result declaration
     for (; cursor < parseTree.length; cursor++) {
       const parseTreeNode = parseTree[cursor];
-      // console.log(parseTreeNode instanceof Token);
-      // console.log(isFunctionSignatureResultExpression(parseTreeNode));
       if (
         parseTreeNode instanceof Token
         || !isFunctionSignatureResultExpression(parseTreeNode)
@@ -706,7 +701,6 @@ export class IRWriter {
       localTypes.push(...types);
       localNames.push(...names);
     }
-
 
     const functionSignature = new FunctionSignature(
       functionName,
@@ -743,9 +737,6 @@ export class IRWriter {
     if (isFunctionBodySExpression(parseTree, isStart)) {
       return this.parseFunctionBodySExpression(parseTree, isStart);
     }
-    // if (isFunctionBodySelectExpression(parseTree)) {
-    //   return this.parseFunctionBodySelectExpression(parseTree);
-    // }
 
     throw new Error(
       `Cannot parse into function body expression: ${JSON.stringify(
@@ -1215,14 +1206,6 @@ function isFunctionBodySExpression(
   isStart: boolean,
 ): boolean {
   const tokenHeader = parseTree[0];
-  // assert(
-  //   tokenHeader instanceof Token,
-  //   `first token of ${JSON.stringify(
-  //     parseTree,
-  //     undefined,
-  //     2,
-  //   )} is not a Token type`,
-  // );
 
   return (
     isStart
@@ -1237,22 +1220,12 @@ function isFunctionBodyStackExpression(
   isStart: boolean,
 ): boolean {
   const tokenHeader = parseTree[0];
-  // assert(
-  //   tokenHeader instanceof Token,
-  //   `first token of ${JSON.stringify(
-  //     parseTree,
-  //     undefined,
-  //     2,
-  //   )} is not a Token type`,
-  // );
 
   return (
     !(tokenHeader instanceof Token)
     || (tokenHeader.isOpcodeToken()
       && !isFunctionExpression(parseTree)
       && !isFunctionBodySExpression(parseTree, isStart))
-    // && !isFunctionBodyBlockExpression(parseTree)
-    // && !isModuleDeclaration(parseTree)
   );
 }
 
